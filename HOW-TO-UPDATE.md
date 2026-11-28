@@ -26,3 +26,6 @@ Prices are in `pricing.html` and the package cards in `index.html`. Search for t
 
 ## Put it online at tqmedia.co.nz
 Easiest free option: Netlify (drag this whole folder onto app.netlify.com/drop), or GitHub Pages. Then point the tqmedia.co.nz domain at it from your domain provider's DNS settings.
+
+## Add a showreel video behind the home page headline
+Export a short muted clip (10 to 30 seconds, 1920 wide, under about 15 MB) as an mp4, put it in `images/`, then open `js/work-data.js` and set `window.TQ_HERO_VIDEO = "images/showreel.mp4";`. Leave it as "" to show the photo.

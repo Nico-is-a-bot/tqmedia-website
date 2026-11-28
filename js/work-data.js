@@ -23,12 +23,24 @@
 
   Newest first. Keep the commas between blocks.
 */
+/*
+  HOME PAGE VIDEO (optional)
+  To play a muted, looping video behind the home page headline (like a showreel),
+  put an mp4 (under ~15 MB, 1920 wide, 10 to 30 seconds) in images/ and type its path below,
+  e.g. "images/showreel.mp4". Leave it empty to show the photo.
+*/
+window.TQ_HERO_VIDEO = "";
+
 window.TQ_WORK = [
   { image: "images/work/deck-dusk.jpg", thumb: "images/work/deck-dusk-sm.jpg", title: "Indoor-outdoor flow at dusk", place: "North Shore", type: "Exteriors", featured: true },
+  { image: "images/work/aerial-street-wide.jpg", thumb: "images/work/aerial-street-wide-sm.jpg", title: "New subdivision from above", place: "North Shore", type: "Aerial", featured: true },
+  { image: "images/work/aerial-topdown-roofs.jpg", thumb: "images/work/aerial-topdown-roofs-sm.jpg", title: "Top-down roof and section view", place: "North Shore", type: "Aerial", featured: true },
+  { image: "images/work/aerial-street-close.jpg", thumb: "images/work/aerial-street-close-sm.jpg", title: "Street and surrounding reserve", place: "North Shore", type: "Aerial" },
+  { image: "images/work/aerial-topdown-street.jpg", thumb: "images/work/aerial-topdown-street-sm.jpg", title: "Street frontage from directly above", place: "North Shore", type: "Aerial" },
   { image: "images/work/kitchen-island.jpg", thumb: "images/work/kitchen-island-sm.jpg", title: "Kitchen with waterfall island", place: "North Shore", type: "Interiors", featured: true },
   { image: "images/work/living-from-above.jpg", thumb: "images/work/living-from-above-sm.jpg", title: "Double-height living room", place: "North Shore", type: "Interiors", featured: true },
-  { image: "images/work/front-exterior.jpg", thumb: "images/work/front-exterior-sm.jpg", title: "Street frontage", place: "North Shore", type: "Exteriors", featured: true },
-  { image: "images/work/bathroom.jpg", thumb: "images/work/bathroom-sm.jpg", title: "Main bathroom", place: "North Shore", type: "Interiors", featured: true },
+  { image: "images/work/front-exterior.jpg", thumb: "images/work/front-exterior-sm.jpg", title: "Street frontage", place: "North Shore", type: "Exteriors" },
+  { image: "images/work/bathroom.jpg", thumb: "images/work/bathroom-sm.jpg", title: "Main bathroom", place: "North Shore", type: "Interiors" },
   { image: "images/work/entry-stairs.jpg", thumb: "images/work/entry-stairs-sm.jpg", title: "Entry and staircase", place: "North Shore", type: "Interiors" },
   { image: "images/work/balcony-view.jpg", thumb: "images/work/balcony-view-sm.jpg", title: "Balcony outlook", place: "North Shore", type: "Exteriors" },
   { image: "images/work/kitchen-bar.jpg", thumb: "images/work/kitchen-bar-sm.jpg", title: "Bar nook and kitchen", place: "North Shore", type: "Interiors" }

@@ -24,6 +24,26 @@
     });
   });
 
+  /* optional hero video (set TQ_HERO_VIDEO in js/work-data.js) */
+  var heroImg = document.querySelector(".hero>img");
+  if (heroImg && window.TQ_HERO_VIDEO && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var v = document.createElement("video");
+    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+    v.poster = heroImg.getAttribute("src");
+    v.src = window.TQ_HERO_VIDEO;
+    heroImg.insertAdjacentElement("afterend", v);
+  }
+
+  /* copy-link button on the preparation page */
+  var copyBtn = document.getElementById("copy-link");
+  if (copyBtn) copyBtn.addEventListener("click", function () {
+    var url = "https://tqmedia.co.nz/prepare";
+    try {
+      navigator.clipboard.writeText(url).then(function () { copyBtn.textContent = "Link copied"; }, function () { copyBtn.textContent = url; });
+    } catch (x) { copyBtn.textContent = url; }
+  });
+
   /* footer year */
   var yr = document.getElementById("year");
   if (yr) yr.textContent = new Date().getFullYear();
