@@ -1,14 +1,4 @@
-/*
-  CONTACT FORM SETUP
-  Right now the form turns the enquiry into an email for the visitor to send.
-  To have enquiries land straight in your inbox instead:
-    1. Make a free account at https://formspree.io with tqmedia.nz@gmail.com
-    2. Create a form and copy its endpoint (looks like https://formspree.io/f/abcdwxyz)
-    3. Paste it between the quotes below.
-*/
-var FORM_ENDPOINT = "";
-var EMAIL = "tqmedia.nz@gmail.com";
-
+/* TQ Media site script. Bookings are sent by FormSubmit (see contact.html). */
 {
   var esc = function (s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -131,7 +121,7 @@ var EMAIL = "tqmedia.nz@gmail.com";
     });
   }
 
-  /* contact form */
+  /* contact form: check required fields, then let it submit to FormSubmit */
   var form = document.getElementById("enquiry");
   if (form) {
     var pkg = document.getElementById("f-package");
@@ -141,55 +131,83 @@ var EMAIL = "tqmedia.nz@gmail.com";
         if (pkg.options[k].value.toLowerCase().indexOf(h) === 0) pkg.selectedIndex = k;
       }
     }
-    var status = document.getElementById("form-status");
     var err = document.getElementById("form-error");
     form.addEventListener("submit", function (e) {
-      e.preventDefault();
       err.textContent = "";
       if (!form.checkValidity()) {
+        e.preventDefault();
         var bad = form.querySelector(":invalid");
-        err.textContent = "Please fill in the fields marked with *.";
+        err.textContent = bad && bad.type === "email" && bad.value ? "Please check your email address." : "Please fill in the fields marked with *.";
         if (bad) bad.focus();
         return;
       }
-      var data = new FormData(form);
-      var lines = [];
-      data.forEach(function (v, key) { if (key !== "consent" && key !== "_gotcha" && String(v).trim()) lines.push(key + ": " + v); });
-      var body = lines.join("\n");
       var btn = form.querySelector("button[type=submit]");
-
-      if (FORM_ENDPOINT) {
-        btn.disabled = true; btn.textContent = "Sending...";
-        fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } })
-          .then(function (r) {
-            if (!r.ok) throw new Error("fail");
-            form.reset();
-            status.className = "status ok show";
-            status.innerHTML = "<strong>Thanks, we've got your enquiry.</strong><span>We'll get back to you as soon as we can. If it's urgent, call or text 027 900 2108.</span>";
-            status.focus();
-          })
-          .catch(function () {
-            err.textContent = "Sorry, that didn't send. Please email " + EMAIL + " or call 027 900 2108.";
-          })
-          .then(function () { btn.disabled = false; btn.textContent = "Send enquiry"; });
-        return;
-      }
-
-      var subject = "Shoot enquiry from " + (data.get("Name") || "website");
-      var mail = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      status.className = "status manual show";
-      status.innerHTML = "<strong>Almost done: send this to us by email.</strong>" +
-        "<span>Your email app should open with this message ready. If it doesn't, copy it and send it to " + esc(EMAIL) + ".</span>" +
-        "<pre>" + esc(body) + "</pre>" +
-        '<div class="btns"><a class="btn btn-blue" href="' + esc(mail) + '">Open email</a><button class="btn btn-line" type="button" id="copy-enq">Copy message</button></div>';
-      var cp = document.getElementById("copy-enq");
-      cp.addEventListener("click", function () {
-        try {
-          navigator.clipboard.writeText(body).then(function () { cp.textContent = "Copied"; }, function () { cp.textContent = "Select and copy above"; });
-        } catch (x) { cp.textContent = "Select and copy above"; }
-      });
-      status.focus();
-      try { window.location.href = mail; } catch (x) {}
+      btn.disabled = true; btn.textContent = "Sending...";
     });
   }
+
+  /* ---------- motion ---------- */
+  var root = document.documentElement;
+  var header = document.querySelector(".site-header");
+  var onScrollHeader = function () { if (header) header.classList.toggle("scrolled", window.scrollY > 12); };
+  onScrollHeader();
+
+  if (root.classList.contains("anim")) {
+    /* tag things to reveal; siblings get a small stagger */
+    var groups = [
+      [".head", "rv"], [".cards > *", "rv"], [".steps > *", "rv"], [".packs > *", "rv"],
+      [".mini > *", "rv"], [".team > *", "rv"], [".faq", "rv"], [".scroll", "rv"],
+      [".split .txt", "rv"], [".split .pic", "rv-pic"], [".feature-grid > *", "rv"],
+      [".gallery > *", "rv"], [".offer > *", "rv"], [".cta .wrap > *", "rv"],
+      [".info > *", "rv"], ["form.enquiry", "rv"], [".legal > *", "rv"], [".facts li", ""],
+      [".note", "rv"], [".filters", "rv"], [".site-footer .top > *", "rv"]
+    ];
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    var tag = function () {
+      groups.forEach(function (g) {
+        document.querySelectorAll(g[0]).forEach(function (el) {
+          if (el.dataset.rv) return;
+          el.dataset.rv = "1";
+          if (g[1]) el.classList.add(g[1]);
+          var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+          el.style.setProperty("--d", Math.min(sib, 6) * 0.08 + "s");
+          io.observe(el);
+        });
+      });
+    };
+    tag();
+    /* gallery tiles are re-drawn when filters change: reveal them again */
+    var galBox = document.getElementById("gallery");
+    if (galBox) new MutationObserver(function () { tag(); }).observe(galBox, { childList: true });
+
+    /* parallax on big photos */
+    var px = Array.prototype.slice.call(document.querySelectorAll(".hero>img, .page-hero img, .cta img"));
+    var ticking = false;
+    var parallax = function () {
+      ticking = false;
+      var vh = window.innerHeight;
+      px.forEach(function (img) {
+        var box = img.parentElement.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > vh) return;
+        var p = (box.top + box.height / 2 - vh / 2) / (vh + box.height); /* -0.5 .. 0.5 */
+        var amt = img.closest(".hero") ? 0.16 : 0.2; /* stays inside the extra 10-12% of image height */
+        img.style.transform = "translate3d(0," + (-p * box.height * amt).toFixed(1) + "px,0)";
+      });
+    };
+    window.addEventListener("scroll", function () {
+      onScrollHeader();
+      if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
+    }, { passive: true });
+    window.addEventListener("resize", parallax);
+    /* let the hero settle animation finish before parallax takes over its transform */
+    setTimeout(function () { var h = document.querySelector(".hero>img"); if (h) h.style.animation = "none"; parallax(); }, 2400);
+    parallax();
+  } else {
+    window.addEventListener("scroll", onScrollHeader, { passive: true });
+  }
+  window.tqReady = true;
 }

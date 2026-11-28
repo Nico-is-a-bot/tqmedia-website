@@ -7,10 +7,17 @@
 <meta name="description" content="Book real estate photography with TQ Media. Call 027 900 2108, email tqmedia.nz@gmail.com or send an enquiry online.">
 <meta property="og:title" content="Book a shoot | TQ Media">
 <meta property="og:description" content="Book real estate photography with TQ Media. Call 027 900 2108, email tqmedia.nz@gmail.com or send an enquiry online.">
-<meta property="og:image" content="images/work/deck-dusk.jpg">
+<link rel="canonical" href="https://tqmedia.co.nz/contact">
+<meta property="og:url" content="https://tqmedia.co.nz/contact">
+<meta property="og:image" content="https://tqmedia.co.nz/images/work/deck-dusk.jpg">
+<meta property="og:site_name" content="TQ Media">
 <meta property="og:type" content="website">
-<link rel="icon" href="images/brand/favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="images/brand/favicon.png">
 <link rel="apple-touch-icon" href="images/brand/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0A2540">
+<script>if(matchMedia("(prefers-reduced-motion: no-preference)").matches&&"IntersectionObserver" in window){document.documentElement.classList.add("anim");setTimeout(function(){if(!window.tqReady)document.documentElement.classList.remove("anim")},2500)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
@@ -52,11 +59,15 @@
 <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><strong>Booking notice</strong><span>2 days ahead is ideal. Need it sooner? Call and we'll see what we can do.</span></div></div>
 </div>
 
-<form class="enquiry" id="enquiry" novalidate>
-<h2 style="font-size:26px">Send an enquiry</h2>
+<form class="enquiry" id="enquiry" action="https://formsubmit.co/tqmedia.nz@gmail.com" method="POST" novalidate>
+<input type="hidden" name="_subject" value="New booking request from tqmedia.co.nz">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://tqmedia.co.nz/booking-received">
+<input type="hidden" name="_autoresponse" value="Thanks for your booking request with TQ Media. We've got your details and will be in touch soon to confirm your shoot date and time, and send a deposit invoice to lock it in. If it's urgent, call or text Nico on 027 900 2108. Cheers, Nico and Owen, TQ Media (tqmedia.co.nz)">
+<h2 style="font-size:26px">Request a booking</h2>
 <div class="fields">
 <div class="field"><label for="f-name">Name <span class="req">*</span></label><input id="f-name" name="Name" autocomplete="name" required></div>
-<div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="Email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
 <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="Phone" type="tel" autocomplete="tel"></div>
 <div class="field"><label for="f-who">I am</label><select id="f-who" name="I am"><option>A real estate agent</option><option>Selling my own home</option><option>A property manager</option><option>Something else</option></select></div>
 <div class="field full"><label for="f-address">Property address <span class="req">*</span></label><input id="f-address" name="Property address" autocomplete="street-address" required></div>
@@ -64,11 +75,11 @@
 <div class="field"><label for="f-date">Preferred shoot date</label><input id="f-date" name="Preferred date" type="date"></div>
 <div class="field full"><label for="f-size">Rough size of the home</label><select id="f-size" name="Home size"><option>Not sure</option><option>Up to 180 m²</option><option>180 to 300 m²</option><option>Over 300 m²</option></select></div>
 <div class="field full"><label for="f-msg">Anything else we should know?</label><textarea id="f-msg" name="Message" placeholder="Access, timing, add-ons you want, when the listing goes live"></textarea></div>
-<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
-<label class="check field full"><input type="checkbox" id="f-consent" name="consent" required><span>I agree to TQ Media using these details to reply to my enquiry, as set out in the <a href="privacy.html">privacy policy</a>. <span class="req">*</span></span></label>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+<label class="check field full"><input type="checkbox" id="f-consent" name="Agreed to privacy policy" value="Yes" required><span>I agree to TQ Media using these details to reply to my enquiry, as set out in the <a href="privacy.html">privacy policy</a>. <span class="req">*</span></span></label>
 </div>
 <p class="err" id="form-error" role="alert"></p>
-<div><button class="btn btn-blue" type="submit">Send enquiry</button></div>
+<div><button class="btn btn-blue" type="submit">Send booking request</button></div>
 <div class="status" id="form-status" tabindex="-1" aria-live="polite"></div>
 </form>
 </div>
